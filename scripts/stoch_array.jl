@@ -48,6 +48,12 @@ println("Using $(ncpu -1) cores")
 @everywhere include("../src/utils.jl")
 
 # Step one, bring in data
+hill_exponent = try parse(Int, ARGS[4])
+catch
+    2
+end
+
+# Step one, bring in data
 
 # params_set = try DataFrame(Arrow.Table("../h_1_params_set.arrow"))
 # catch
@@ -56,9 +62,9 @@ println("Using $(ncpu -1) cores")
 
 using Arrow
 
-params_set = try DataFrame(Arrow.Table("../hill_2_params_set.arrow"))
+params_set = try DataFrame(Arrow.Table("../hill_$(hill_exponent)_params_set.arrow"))
 catch
-  DataFrame(Arrow.Table("hill_2_params_set.arrow"))
+  DataFrame(Arrow.Table("hill_$(hill_exponent)_params_set.arrow"))
 end
 
 biomasses = Vector{Vector{Float64}}(params_set.biomasses)
@@ -148,6 +154,10 @@ end
 
 df = DataFrame(rep = rep, A = A, M = M, h = h, ω = ω, σ = σ, θ = θ, biomasses = biomasses, last_extinction_point = last_extinction_point)
 
-file = string("./out/hill_2_stochastic_burnin_", first_sim, "_", last_sim, ".arrow")
-
+  
+if script_location == "HPC"
+    file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill_exponent)_stochastic_burnin_", first_sim, "_", last_sim, ".arrow")
+elseif script_location == "local"
+  file = string("./out/hill_$(hill_exponent)_stochastic_burnin_", first_sim, "_", last_sim, ".arrow")
+end
 Arrow.write(file, df)

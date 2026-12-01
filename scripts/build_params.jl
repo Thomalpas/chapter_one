@@ -92,8 +92,6 @@ for i in eachindex(params_vec)
 
 end
 
-println(h)
-
 df = DataFrame(rep = rep, A = A, M = M, h = h, ω = ω, σ = σ, θ = θ, biomasses = biomasses)
 
 Arrow.write("hill_$(hill_exponent)_params_set.arrow", df)
