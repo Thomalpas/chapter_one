@@ -80,8 +80,6 @@ h = []
 biomasses = []
 last_extinction_point = []
 
-println(h)
-
 for i in eachindex(params_vec)
   push!(rep, params_vec[i].rep)
   push!(A, params_vec[i].params.network.A)
@@ -93,6 +91,8 @@ for i in eachindex(params_vec)
   push!(biomasses, params_vec[i].pruned_biomasses)
 
 end
+
+println(h)
 
 df = DataFrame(rep = rep, A = A, M = M, h = h, ω = ω, σ = σ, θ = θ, biomasses = biomasses)
 
