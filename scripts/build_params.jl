@@ -8,10 +8,16 @@ include("../src/utils.jl")
 
 params_vec = []
 
+# Step one, bring in data
+hill_exponent = try parse(Int, ARGS[1])
+catch
+    2
+end
+
 for θ in [0.02, 0.1, 0.5]
     for cov in [0.05, 0.1, 0.2]
 
-        restored_df = DataFrame(Arrow.Table("hill_2_deterministic_burnin_combined.arrow"))
+        restored_df = DataFrame(Arrow.Table("hill_$(hill_exponent)_deterministic_burnin_combined.arrow"))
 
           biomasses = Vector{Vector{Float64}}(restored_df.biomasses)
 
@@ -74,6 +80,8 @@ h = []
 biomasses = []
 last_extinction_point = []
 
+println(h)
+
 for i in eachindex(params_vec)
   push!(rep, params_vec[i].rep)
   push!(A, params_vec[i].params.network.A)
@@ -88,5 +96,4 @@ end
 
 df = DataFrame(rep = rep, A = A, M = M, h = h, ω = ω, σ = σ, θ = θ, biomasses = biomasses)
 
-Arrow.write("hill_2_params_set.arrow", df)
-
+Arrow.write("hill_$(hill_exponent)_params_set.arrow", df)
