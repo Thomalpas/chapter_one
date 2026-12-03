@@ -1,22 +1,44 @@
 
 using Arrow, DataFrames
 
+# Step one, bring in data
+hill_exponent = try parse(Int, ARGS[1])
+catch
+    2
+end
+
 function combine_data()
-    hill = 2
+    hill = hill_exponent
     dat = DataFrame()
 
-    for start in 1:1000:89001
-        if start == 89001
-            temp = DataFrame(
-                Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_89568.arrow")
-            )
-        else
-            temp = DataFrame(
-                Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_$(start+999).arrow")
-            )
-        end
+    if hill == 2
+        for start in 1:1000:89001
+            if start == 89001
+                temp = DataFrame(
+                    Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_89568.arrow")
+                )
+            else
+                temp = DataFrame(
+                    Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_$(start+999).arrow")
+                )
+            end
 
-        dat = vcat(dat, temp)
+            dat = vcat(dat, temp)
+        end
+    elseif hill == 1
+        for start in 1:1000:89001
+            if start == 89001
+                temp = DataFrame(
+                    Arrow.Table("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stochastic_burnin_$(start)_89487_.arrow")
+                )
+            else
+                temp = DataFrame(
+                    Arrow.Table("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stochastic_burnin_$(start)_$(start+999).arrow")
+                )
+            end
+
+            dat = vcat(dat, temp)
+        end
     end
 
     Arrow.write(
