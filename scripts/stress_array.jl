@@ -47,9 +47,10 @@ println("Using $(ncpu -1) cores")
 @everywhere include("../src/utils.jl")
 
 # Step one, bring in data
-
-hill = 2
-
+hill_exponent = try parse(Int, ARGS[4])
+catch
+    2
+end
 #for hill in hill_exponent
 
   burnin_timeseries = try DataFrame(Arrow.Table("./out/hill_$(hill)_stochastic_burnin_combined.arrow"))
