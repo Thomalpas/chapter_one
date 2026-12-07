@@ -53,9 +53,9 @@ catch
 end
 #for hill in hill_exponent
 
-  burnin_timeseries = try DataFrame(Arrow.Table("./out/hill_$(hill)_stochastic_burnin_combined.arrow"))
+  burnin_timeseries = try DataFrame(Arrow.Table("./out/hill_$(hill_exponent)_stochastic_burnin_combined.arrow"))
   catch
-    DataFrame(Arrow.Table("../out/hill_$(hill)_stochastic_burnin_combined.arrow"))
+    DataFrame(Arrow.Table("../out/hill_$(hill_exponent)_stochastic_burnin_combined.arrow"))
   end
 
   biomasses = Vector{Vector{Float64}}(burnin_timeseries.biomasses)
@@ -151,9 +151,9 @@ end
   df = DataFrame(rep = rep, A = A, M = M, h = h, ω = ω, σ = σ, θ = θ, biomasses = biomasses, first_extinction_point = first_extinction_point)
 
   if script_location == "HPC"
-    file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
+    file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
   elseif script_location == "local"
-    file = string("./out/hill_$(hill)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
+    file = string("./out/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
   end
 
   Arrow.write(file, df)
