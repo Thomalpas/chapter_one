@@ -45,16 +45,27 @@ catch
     1, 20
 end
 
-# need a lil catch for my mismatch - we only have 86398 which survived burnin
-if first_sim == 86001
-    last_sim = 86398
-end
-
 # timeseries vec contains timeseries from 1 to either 
 # a) termination (ususally if everything dead)
 # b) end of simulation. 16400 time steps
 
-hill = 2
+hill_exponent = try parse(Int, ARGS[4])
+catch
+    2
+end
+
+if hill_exponent == 2
+    # need a lil catch for my mismatch - we only have 86398 which survived burnin
+    if first_sim == 86001
+        last_sim = 86398
+    end
+elseif hill_exponent == 1
+    # need a lil catch for my mismatch - we only have 86398 which survived burnin
+    if first_sim == 72001
+        last_sim = 72232
+    end
+end
+
 step_length = 150
 
 for win_size in [100, 200, 400]
@@ -70,9 +81,9 @@ for win_size in [100, 200, 400]
         no_extinctions = []
 
         if script_location == "HPC"
-            file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
+            file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
         elseif script_location == "local"
-            file = string("./out/hill_$(hill)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
+            file = string("./out/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
         end
         
         all_stress_timeseries = DataFrame(Arrow.Table(file))
@@ -321,8 +332,8 @@ for win_size in [100, 200, 400]
 
         all_foodwebs
 
-        CSV.write("./out/timeseries_properties/hill_$(hill)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
-        CSV.write("./out/timeseries_properties/hill_$(hill)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", combined_df)
+        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
+        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", combined_df)
 
         # Can't save food webs like FoodWeb anymore...
 
@@ -339,7 +350,7 @@ for win_size in [100, 200, 400]
 
         df = DataFrame(realised_foodweb_id = realised_foodweb_id, A = A, M = M)
 
-        Arrow.write("./out/timeseries_properties/hill_$(hill)_winsize_$(win_size)_resolution_$(sample_resolution)_foodwebs_$(first_sim)_$(last_sim).arrow", df)
+        Arrow.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_foodwebs_$(first_sim)_$(last_sim).arrow", df)
     end
 
 end
