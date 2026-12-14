@@ -15,11 +15,11 @@ function combine_data()
         for start in 1:1000:89001
             if start == 89001
                 temp = DataFrame(
-                    Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_89568.arrow")
+                    Arrow.Table("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stochastic_burnin_$(start)_89568.arrow")
                 )
             else
                 temp = DataFrame(
-                    Arrow.Table("./out/hill_$(hill)_stochastic_burnin_$(start)_$(start+999).arrow")
+                    Arrow.Table("../../../../mnt/parscratch/users/bi1tma/hill_$(hill)_stochastic_burnin_$(start)_$(start+999).arrow")
                 )
             end
 
