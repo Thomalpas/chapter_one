@@ -19,10 +19,11 @@ elseif hill_exponent == 1
     first_sims = [1:1000:72001;]
 end
 
-full_properties = DataFrame()
-
 for win_size in [100, 200, 400]
     for sampling_resolution in [1,2,4]
+
+        full_properties = DataFrame()
+
         for first_sim in first_sims
 
             last_sim = first_sim + 999
@@ -48,7 +49,7 @@ for win_size in [100, 200, 400]
             append!(full_properties, dataframe)
         end
 
-            CSV.write("./out/full_properties/hill_$(hill_exponent)_full_$(win_size)_dataframe_$(sampling_resolution).csv", dataframe)
+        CSV.write("./out/full_properties/hill_$(hill_exponent)_full_$(win_size)_dataframe_$(sampling_resolution).csv", full_properties)
 
     end
 end
