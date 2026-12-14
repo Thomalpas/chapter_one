@@ -39,16 +39,16 @@ for win_size in [100, 200, 400]
                 end
             end
 
-            network_properties = CSV.read("./out/network_properties/network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame)
+            network_properties = CSV.read("./out/network_properties/hill_$(hill_exponent)network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame)
 
-            timeseries_properties = CSV.read("./out/timeseries_properties/hill_2_winsize_$(win_size)_resolution_$(sampling_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", DataFrame)
+            timeseries_properties = CSV.read("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sampling_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", DataFrame)
 
             dataframe = innerjoin(timeseries_properties, network_properties, on = [:network => :foodweb_id, :approaching_extinction => :extinction_id, :species => :original_species_id])
 
             append!(full_properties, dataframe)
         end
 
-            CSV.write("./out/full_properties/full_$(win_size)_dataframe_$(sampling_resolution).csv", dataframe)
+            CSV.write("./out/full_properties/hill_$(hill_exponent)_full_$(win_size)_dataframe_$(sampling_resolution).csv", dataframe)
 
     end
 end
