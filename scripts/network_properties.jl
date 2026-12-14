@@ -57,6 +57,18 @@ end
 # Bring in the original food webs
 # we're just going to read in the timeseries one file at a time (1000 webs)
 
+if hill_exponent == 2
+# need a lil catch for my mismatch - we only have 86398 which survived burnin
+    if first_sim == 86001
+        last_sim = 86398
+    end
+elseif hill_exponent == 1
+    # need a lil catch for my mismatch - we only have 72232 which survived burnin
+    if first_sim == 72001
+        last_sim = 72232
+    end
+end
+
 if script_location == "HPC"
     file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
 elseif script_location == "local"
@@ -824,4 +836,4 @@ df.Z_ratio = Z_ratio
 
 df
 
-CSV.write("./out/network_properties/network_property_dataframe_$(first_sim)_$(last_sim).csv", df)
+CSV.write("./out/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", df)
