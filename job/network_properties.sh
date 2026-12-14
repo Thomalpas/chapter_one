@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-#SBATCH --job-name=stress_sim
+#SBATCH --job-name=netowrk_properties
 # Set number of iteration
-#SBATCH --array=1-1%1
+#SBATCH --array=1-90%90
 # Amount of RAM requested per job
 #SBATCH --mem=64G
 # Nb of threads requested per job (smp = shared memory)
@@ -27,4 +27,4 @@ END=$((${STEPSIZE} * ${SLURM_ARRAY_TASK_ID}))
 
 echo "Starting task from ${START} to ${END}"
 
-cd ${DIR_ENV} && ${JULIA} --project=${DIR_ENV} ${DIR_ENV}/${DIR_SCRIPT}/network_properties.jl ${START} ${END} "HPC" "2"
+cd ${DIR_ENV} && ${JULIA} --project=${DIR_ENV} ${DIR_ENV}/${DIR_SCRIPT}/network_properties.jl ${START} ${END} "HPC" "${1:-2}"
