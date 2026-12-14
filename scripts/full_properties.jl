@@ -3,12 +3,12 @@ using CSV, DataFrames
 # Set up
 
 script_location = try
-    ARGS[3]
+    ARGS[1]
 catch
     "local"
 end
 
-hill_exponent = try parse(Int, ARGS[4])
+hill_exponent = try parse(Int, ARGS[2])
 catch
     2
 end
@@ -41,7 +41,7 @@ for win_size in [100, 200, 400]
 
             network_properties = CSV.read("./out/network_properties/network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame)
 
-            timeseries_properties = CSV.read("./out/timeseries_properties/hill_2_winsize_$(win_size)_resolution_$(sampling_resolution_timeseries)_properties_$(first_sim)_$(last_sim).csv", DataFrame)
+            timeseries_properties = CSV.read("./out/timeseries_properties/hill_2_winsize_$(win_size)_resolution_$(sampling_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", DataFrame)
 
             dataframe = innerjoin(timeseries_properties, network_properties, on = [:network => :foodweb_id, :approaching_extinction => :extinction_id, :species => :original_species_id])
 
