@@ -54,15 +54,17 @@ catch
     2
 end
 
-if hill_exponent == 2
-    # need a lil catch for my mismatch - we only have 86398 which survived burnin
-    if first_sim == 86001
-        last_sim = 86398
-    end
-elseif hill_exponent == 1
-    # need a lil catch for my mismatch - we only have 86398 which survived burnin
-    if first_sim == 72001
-        last_sim = 72232
+if script_location == "HPC"
+    if hill_exponent == 2
+        # need a lil catch for my mismatch - we only have 86398 which survived burnin
+        if first_sim == 86001
+            last_sim = 86398
+        end
+    elseif hill_exponent == 1
+        # need a lil catch for my mismatch - we only have 72232 which survived burnin
+        if first_sim == 72001
+            last_sim = 72232
+        end
     end
 end
 
@@ -106,7 +108,7 @@ for win_size in [100, 200, 400]
         push!(food_webs, FoodWeb(reshape(all_stress_timeseries.A[i], length(all_stress_timeseries.M[i]), length(all_stress_timeseries.M[i])), M = all_stress_timeseries.M[i]))
         end
 
-        for timeseries in eachindex(timeseries_vec)
+       for timeseries in eachindex(timeseries_vec)
 
             extinction_timepoints = find_extinction_points(Matrix{Float64}(timeseries_vec[timeseries]))
 

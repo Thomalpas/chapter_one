@@ -9,5 +9,5 @@ end
 Pkg.add(
 	["Distributed","Serialization", "DataFrames", "Sobol",
 	 "StatsBase", "Distributions", "ProgressMeter", "Arrow",
-	 "LinearAlgebra", "CSV"]
+	 "LinearAlgebra", "CSV", "Graphs", "Combinatorics"]
 	)
