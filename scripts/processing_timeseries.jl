@@ -82,6 +82,7 @@ for win_size in [100, 200, 400]
 
         overall_df = DataFrame()
         no_extinctions = []
+        final_extinction = []
 
         if script_location == "HPC"
             file = string("../../../../mnt/parscratch/users/bi1tma/hill_$(hill_exponent)_stress_timeseries_", first_sim, "_", last_sim, ".arrow")
@@ -278,10 +279,23 @@ for win_size in [100, 200, 400]
                     append!(overall_df, df)
                 else
                     push!(no_extinctions, timeseries)
+
+                    if length(extinction_timepoints) == 0
+                        push!(final_extinction, 0)
+                    else
+                        push!(final_extinction, minimum(extinction_timepoints))
+                    end
+
                 end
 
             else
                 push!(no_extinctions, timeseries)
+
+                if length(extinction_timepoints) == 0
+                    push!(final_extinction, 0)
+                else
+                    push!(final_extinction, minimum(extinction_timepoints))
+                end
             end
 
             if rem(timeseries, 100) == 0
@@ -329,6 +343,9 @@ for win_size in [100, 200, 400]
 
         CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
         CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", species_index_conversion)
+        
+        failed_simulations = DataFrame(foodweb_id = no_extinctions, final_extinction = final_extinction)
+        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_failed_simulations_$(first_sim)_$(last_sim).csv", failed_simulations)
 
         # Can't save food webs like FoodWeb anymore...
 
