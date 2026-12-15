@@ -111,8 +111,8 @@ for win_size in [100, 200, 400]
 
        for timeseries in eachindex(timeseries_vec)
 
-            cov = all_stress_timeseries.σ[timeseries][1]^2/(2 * all_stress_timeseries.θ[timeseries][1])
-            theta = all_stress_timeseries.θ[timeseries][1]
+            cov = round(all_stress_timeseries.σ[timeseries][1]^2/(2 * all_stress_timeseries.θ[timeseries][1]), digits = 5)
+            theta = round(all_stress_timeseries.θ[timeseries][1], digits = 5)
 
             extinction_timepoints = find_extinction_points(Matrix{Float64}(timeseries_vec[timeseries]))
 

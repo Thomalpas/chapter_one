@@ -81,8 +81,8 @@ original_food_webs = []
 original_food_webs_idx = []
 
 for i in [1:1:size(all_stress_timeseries)[1];]
-    cov = all_stress_timeseries.σ[i][1]^2/(2 * all_stress_timeseries.θ[i][1])
-    theta = all_stress_timeseries.θ[i][1]
+    cov = round(all_stress_timeseries.σ[i][1]^2/(2 * all_stress_timeseries.θ[i][1]), digits = 5)
+    theta = round(all_stress_timeseries.θ[i][1], digits = 5)
     push!(original_food_webs, FoodWeb(reshape(all_stress_timeseries.A[i], length(all_stress_timeseries.M[i]), length(all_stress_timeseries.M[i])), M = Vector{Float64}(all_stress_timeseries.M[i])))
     push!(original_food_webs_idx, string.(all_stress_timeseries.rep[i]).*"_".*string(cov).*"_".*string(theta))
 end
