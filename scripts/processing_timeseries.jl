@@ -77,6 +77,7 @@ for win_size in [100, 200, 400]
         original_species_id = []
         realised_species_id = []
         foodweb_id = []
+        realised_foodweb_id = []
         extinction_id = []
 
         overall_df = DataFrame()
@@ -252,7 +253,7 @@ for win_size in [100, 200, 400]
                         push!(extinction_id, repeat([i], inner = length(extant_species)))
 
                         push!(all_foodwebs, FoodWeb(food_webs[timeseries].A[extant_species, extant_species]))
-
+                        push!(realised_foodweb_id, string.(all_stress_timeseries.rep[timeseries]).*"_".*string(cov).*"_".*string(theta).*"_".*string(i))
                     end
 
                     df = DataFrame()
@@ -331,7 +332,6 @@ for win_size in [100, 200, 400]
 
         # Can't save food webs like FoodWeb anymore...
 
-        realised_foodweb_id = string.(unique(df.network)).*"_".*string.(sort(unique(df.approaching_extinction)))
         A = []
         M = []
 
