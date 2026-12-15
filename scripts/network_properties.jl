@@ -81,8 +81,10 @@ original_food_webs = []
 original_food_webs_idx = []
 
 for i in [1:1:size(all_stress_timeseries)[1];]
+    cov = all_stress_timeseries.σ[i][1]^2/(2 * all_stress_timeseries.θ[i][1])
+    theta = all_stress_timeseries.θ[i][1]
     push!(original_food_webs, FoodWeb(reshape(all_stress_timeseries.A[i], length(all_stress_timeseries.M[i]), length(all_stress_timeseries.M[i])), M = Vector{Float64}(all_stress_timeseries.M[i])))
-    push!(original_food_webs_idx, all_stress_timeseries.rep[i])
+    push!(original_food_webs_idx, string.(all_stress_timeseries.rep[i]).*"_".*string(cov).*"_".*string(theta))
 end
 
 original_food_webs
@@ -111,10 +113,10 @@ df = CSV.read("./out/timeseries_properties/hill_$(hill_exponent)_winsize_100_res
 
 # Column 1: Calculate all realised food web indices
 
-realised_foodweb_index = Vector{Int64}[]
+realised_foodweb_index = Vector{String}[]
 
 for i in eachindex(realised_food_webs)
-    push!(realised_foodweb_index, repeat([i], richness(realised_food_webs[i])))
+    push!(realised_foodweb_index, fill(realised_food_webs_df.realised_foodweb_id[i], richness(realised_food_webs[i])))
 end
 
 realised_foodweb_index = reduce(vcat, realised_foodweb_index)
@@ -143,12 +145,12 @@ is_basal = Vector{Int64}[]
 
 for i in eachindex(realised_food_webs)
     # Which original food web does this realised food web come from?
-    fw_idx = df.foodweb_id[findfirst(x -> x == i, df.realised_foodweb_id)]
+    fw_idx = df.foodweb_id[findfirst(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
     
     original_foodweb = original_food_webs[findfirst(x -> x == fw_idx, original_food_webs_idx)]
 
     # Which of these original species are extant?
-    extant_species = df.original_species_id[findall(x -> x == i, df.realised_foodweb_id)]
+    extant_species = df.original_species_id[findall(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
 
     # Set up 
     fw_basal = zeros(richness(original_foodweb))
@@ -175,12 +177,12 @@ is_primary_con = Vector{Int64}[]
 
 for i in eachindex(realised_food_webs)
     # Which original food web does this realised food web come from?
-    fw_idx = df.foodweb_id[findfirst(x -> x == i, df.realised_foodweb_id)]
+    fw_idx = df.foodweb_id[findfirst(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
     
     original_foodweb = original_food_webs[findfirst(x -> x == fw_idx, original_food_webs_idx)]
 
     # Which of these original species are extant?
-    extant_species = df.original_species_id[findall(x -> x == i, df.realised_foodweb_id)]
+    extant_species = df.original_species_id[findall(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
 
     # Which are the surviving predators and producers?
     extant_producers = intersect(producers(original_foodweb), extant_species)
@@ -479,7 +481,7 @@ df
 proportion_basal = Vector{Float64}[]
 
 for i in eachindex(realised_food_webs)
-    fw_is_basal = df.is_basal[findall(x -> x == i, df.realised_foodweb_id)]
+    fw_is_basal = df.is_basal[findall(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
     fw_proportion_basal = sum(fw_is_basal)/length(fw_is_basal)
     
     push!(proportion_basal, repeat([fw_proportion_basal], inner = richness(realised_food_webs[i])))
@@ -585,7 +587,7 @@ df.normalised_generality = normalised_generality
 proportion_primary_consumer = Vector{Float64}[]
 
 for i in eachindex(realised_food_webs)
-    fw_is_primary_con = df.is_primary_con[findall(x -> x == i, df.realised_foodweb_id)]
+    fw_is_primary_con = df.is_primary_con[findall(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
     fw_proportion_primary_con = sum(fw_is_primary_con)/length(fw_is_primary_con)
     
     push!(proportion_primary_consumer, repeat([fw_proportion_primary_con], inner = richness(realised_food_webs[i])))
@@ -820,12 +822,13 @@ params_set = generate_parameters(n = 10000)
 
 Z_ratio = Vector{Float64}[]
 
-
 for i in eachindex(realised_food_webs)
 
-    original_foodweb_index = df.foodweb_id[findfirst(x -> x == i, df.realised_foodweb_id)]
+    original_foodweb_index = df.foodweb_id[findfirst(x -> x == realised_food_webs_df.realised_foodweb_id[i], df.realised_foodweb_id)]
+    # the first number is the original food web index from 1-10000;
+    numeric_fw_idx = parse(Int, (split(original_foodweb_index, "_")[1]))
 
-    push!(Z_ratio, repeat([params_set.Z[original_foodweb_index]], inner = richness(realised_food_webs[i])))
+    push!(Z_ratio, repeat([params_set.Z[numeric_fw_idx]], inner = richness(realised_food_webs[i])))
 
 end
 

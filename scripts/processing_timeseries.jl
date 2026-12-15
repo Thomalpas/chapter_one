@@ -110,6 +110,9 @@ for win_size in [100, 200, 400]
 
        for timeseries in eachindex(timeseries_vec)
 
+            cov = all_stress_timeseries.σ[timeseries][1]^2/(2 * all_stress_timeseries.θ[timeseries][1])
+            theta = all_stress_timeseries.θ[timeseries][1]
+
             extinction_timepoints = find_extinction_points(Matrix{Float64}(timeseries_vec[timeseries]))
 
             if length(extinction_timepoints) > 0 && minimum(extinction_timepoints) > 6401
@@ -175,7 +178,7 @@ for win_size in [100, 200, 400]
                     DEVCM_vec = reduce(vcat, DEVCM_vec)
                 
                     # time to put it in a DataFrame
-                    foodweb = repeat([all_stress_timeseries.rep[timeseries]], inner = richness(food_webs[timeseries]) * (n_steps))
+                    foodweb = string.(repeat([all_stress_timeseries.rep[timeseries]], inner = richness(food_webs[timeseries]) * (n_steps))).*"_".*string(cov).*"_".*string(theta)
                     species_id = repeat(1:richness(food_webs[timeseries]), inner = n_steps)
                     timepoint_vec = repeat([1:1:n_steps;], outer = richness(food_webs[timeseries]))
 
@@ -245,7 +248,7 @@ for win_size in [100, 200, 400]
                         
                         push!(original_species_id, extant_species)
                         push!(realised_species_id, [1:1:length(extant_species);])
-                        push!(foodweb_id, repeat([all_stress_timeseries.rep[timeseries]], inner = length(extant_species)))
+                        push!(foodweb_id, string.(repeat([all_stress_timeseries.rep[timeseries]], inner = length(extant_species))).*"_".*string(cov).*"_".*string(theta))
                         push!(extinction_id, repeat([i], inner = length(extant_species)))
 
                         push!(all_foodwebs, FoodWeb(food_webs[timeseries].A[extant_species, extant_species]))
@@ -319,35 +322,22 @@ for win_size in [100, 200, 400]
         # We need something for the realised foodweb id
 
         # There is a realised food web for each combination of food web and extinction
-        species_index_conversion.realised_foodweb = string.(species_index_conversion.foodweb_id).*"_".*string.(species_index_conversion.extinction_id)
-
-        temp_df = DataFrame()
-        temp_df.realised_foodweb = unique(string.(species_index_conversion.foodweb_id).*"_".*string.(species_index_conversion.extinction_id))
-        temp_df.realised_foodweb_id = [1:1:length(unique(string.(species_index_conversion.foodweb_id).*"_".*string.(species_index_conversion.extinction_id)));]
-        temp_df
-
-        combined_df = innerjoin(species_index_conversion, temp_df, on = :realised_foodweb)
-
-        # Drop the temporary column string I used to join
-
-        select!(combined_df, Not(:realised_foodweb))
+        species_index_conversion.realised_foodweb_id = string.(species_index_conversion.foodweb_id).*"_".*string.(species_index_conversion.extinction_id)
 
         all_foodwebs
 
         CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
-        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", combined_df)
+        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", species_index_conversion)
 
         # Can't save food webs like FoodWeb anymore...
 
-        realised_foodweb_id = []
+        realised_foodweb_id = string.(unique(df.network)).*"_".*string.(sort(unique(df.approaching_extinction)))
         A = []
         M = []
 
         for i in eachindex(all_foodwebs)
-            push!(realised_foodweb_id, i)
             push!(A, all_foodwebs[i].A)
             push!(M, all_foodwebs[i].M)
-
         end
 
         df = DataFrame(realised_foodweb_id = realised_foodweb_id, A = A, M = M)
