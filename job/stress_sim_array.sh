@@ -4,7 +4,7 @@
 # Set number of iteration
 #SBATCH --array=1-90%90
 # Amount of RAM requested per job
-#SBATCH --mem=256G
+#SBATCH --mem=128G
 # Nb of threads requested per job (smp = shared memory)
 #SBATCH --cpus-per-task=10
 #SBATCH --ntasks=1
