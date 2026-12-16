@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=netowrk_properties
+#SBATCH --job-name=network_properties
 # Set number of iteration
 #SBATCH --array=1-90%90
 # Amount of RAM requested per job

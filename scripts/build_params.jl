@@ -14,8 +14,8 @@ catch
     2
 end
 
-for θ in [0.02, 0.1, 0.5]
-    for cov in [0.05, 0.1, 0.2]
+for θ in [0.01, 0.05, 0.25]
+    for cov in [0.001, 0.005, 0.025]
 
         restored_df = DataFrame(Arrow.Table("hill_$(hill_exponent)_deterministic_burnin_combined.arrow"))
 

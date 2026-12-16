@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=conjoin_burnin
+#SBATCH --job-name=full_properties
 # Amount of RAM requested per job
 #SBATCH --mem=64G
 
