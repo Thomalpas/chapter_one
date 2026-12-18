@@ -122,7 +122,7 @@ function remove_unconnected_consumers(p::ModelParameters, biomass::Vector{Float6
         end
 
         if p.stressor.addstressor
-            s = Stressor(fw, addstressor = true, slope = -0.0001, start = 1000.0)
+            s = Stressor(fw, addstressor = true, slope = -0.0001, start = 6400.0)
         else
             s = Stressor(fw, addstressor = false)
         end
@@ -180,7 +180,7 @@ function prune_foodweb(params::ModelParameters, final_biomasses::Vector{Float64}
         end
 
         if params.stressor.addstressor
-            pruned_stress = Stressor(pruned_web, addstressor = true, slope = -0.0001, start = 1000.0)
+            pruned_stress = Stressor(pruned_web, addstressor = true, slope = -0.0001, start = 6400.0)
         else
             pruned_stress = Stressor(pruned_web, addstressor = false)
         end
