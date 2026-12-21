@@ -62,8 +62,8 @@ for win_size in [100, 200, 400]
 
                 split_df = DataFrame([(net = net, cov = cov, theta = theta) for (net,cov,theta) in split.(full_properties.network, "_")])
                 full_df = hcat(split_df, full_properties)
-                subset!(full_df, :cov => x -> x .== set_cov, :theta => y -> y .== set_theta)
-                CSV.write("$(pathwd)/full_properties/hill_$(hill_exponent)_cov_$(set_cov)_theta_$(set_theta)_full_$(win_size)_dataframe_$(sampling_resolution).csv", full_df)
+                subset!(full_df, :cov => x -> x .== set_cov, :theta => y -> y .== set_θ)
+                CSV.write("$(pathwd)/full_properties/hill_$(hill_exponent)_cov_$(set_cov)_theta_$(set_θ)_full_$(win_size)_dataframe_$(sampling_resolution).csv", full_df)
             end
         end
     end
