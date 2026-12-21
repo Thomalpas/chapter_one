@@ -60,6 +60,12 @@ for win_size in [100, 200, 400]
         for set_θ in [0.01, 0.05, 0.25]
             for set_cov in [0.001, 0.005, 0.025]
 
+                if script_location == "HPC"
+                    pathwd = string("../../../../mnt/parscratch/users/bi1tma")
+                elseif script_location == "local"
+                    pathwd = string("./out")
+                end
+
                 split_df = DataFrame([(net = net, cov = cov, theta = theta) for (net,cov,theta) in split.(full_properties.network, "_")])
                 full_df = hcat(split_df, full_properties)
                 subset!(full_df, :cov => x -> x .== set_cov, :theta => y -> y .== set_θ)
