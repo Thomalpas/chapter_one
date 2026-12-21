@@ -48,9 +48,9 @@ for win_size in [100, 200, 400]
                 pathwd = string("./out")
             end
             
-            network_properties = CSV.read("$(pathwd)/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame)
+            network_properties = CSV.read("$(pathwd)/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame, stringtype=String)
 
-            timeseries_properties = CSV.read("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sampling_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", DataFrame)
+            timeseries_properties = CSV.read("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sampling_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", DataFrame, stringtype=String)
 
             dataframe = innerjoin(timeseries_properties, network_properties, on = [:network => :foodweb_id, :approaching_extinction => :extinction_id, :species => :original_species_id])
 
@@ -68,24 +68,3 @@ for win_size in [100, 200, 400]
         end
     end
 end
-
-
-
-
-hill_exponent = 2
-first_sim = 1
-last_sim = 20
-network_properties = CSV.read("./out/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", DataFrame)
-
-split_df = DataFrame([(net = net, cov = cov, theta = theta) for (net,cov,theta) in split.(network_properties.foodweb_id, "_")])
-
-full_df = hcat(split_df, network_properties)
-
-full_df
-
-subset!(full_df, :cov => x -> x .== 0.05, :theta => y -> y .== 0.02)
-
-full_df
-
-
-split.(network_properties.foodweb_id, "_")
