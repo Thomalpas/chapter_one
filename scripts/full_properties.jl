@@ -28,15 +28,17 @@ for win_size in [100, 200, 400]
 
             last_sim = first_sim + 999
 
-            if hill_exponent == 2
-            # need a lil catch for my mismatch - we only have 86398 which survived burnin
-                if first_sim == 86001
-                    last_sim = 86398
-                end
-            elseif hill_exponent == 1
-                # need a lil catch for my mismatch - we only have 72232 which survived burnin
-                if first_sim == 72001
-                    last_sim = 72232
+            if script_location == "HPC"
+                if hill_exponent == 2
+                    # need a lil catch for my mismatch - we only have 89568 which survived burnin
+                    if first_sim == 89001
+                        last_sim = 89568
+                    end
+                elseif hill_exponent == 1
+                    # need a lil catch for my mismatch - we only have 87454 which survived burnin
+                    if first_sim == 87001
+                        last_sim = 87454
+                    end
                 end
             end
 
