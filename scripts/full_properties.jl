@@ -57,8 +57,8 @@ for win_size in [100, 200, 400]
             append!(full_properties, dataframe)
         end
 
-        for set_θ in [0.01, 0.05, 0.25]
-            for set_cov in [0.001, 0.005, 0.025]
+        for set_θ in ["0.01", "0.05", "0.25"]
+            for set_cov in ["0.001", "0.005", "0.025"]
 
                 if script_location == "HPC"
                     pathwd = string("../../../../mnt/parscratch/users/bi1tma")
@@ -70,6 +70,7 @@ for win_size in [100, 200, 400]
                 full_df = hcat(split_df, full_properties)
                 subset!(full_df, :cov => x -> x .== set_cov, :theta => y -> y .== set_θ)
                 CSV.write("$(pathwd)/full_properties/hill_$(hill_exponent)_cov_$(set_cov)_theta_$(set_θ)_full_$(win_size)_dataframe_$(sampling_resolution).csv", full_df)
+
             end
         end
     end
