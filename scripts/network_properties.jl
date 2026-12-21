@@ -94,7 +94,13 @@ original_food_webs_idx
 
 # Bring in the realised food webs 
 
-realised_food_webs_df = Arrow.Table("./out/timeseries_properties/hill_$(hill_exponent)_winsize_100_resolution_2_foodwebs_$(first_sim)_$(last_sim).arrow")
+if script_location == "HPC"
+    pathwd = string("../../../../mnt/parscratch/users/bi1tma")
+elseif script_location == "local"
+    pathwd = string("./out")
+end
+
+realised_food_webs_df = Arrow.Table("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_100_resolution_2_foodwebs_$(first_sim)_$(last_sim).arrow")
 realised_food_webs_df = DataFrame(realised_food_webs_df)
 
 realised_food_webs = []
@@ -109,7 +115,7 @@ println("We good to go with network properties!")
 
 # We can just add everything to the conversion DataFrame
 
-df = CSV.read("./out/timeseries_properties/hill_$(hill_exponent)_winsize_100_resolution_2_index_conversion_$(first_sim)_$(last_sim).csv", DataFrame)
+df = CSV.read("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_100_resolution_2_index_conversion_$(first_sim)_$(last_sim).csv", DataFrame)
 
 # These first 2 columns can be used as a check
 
@@ -841,4 +847,10 @@ df.Z_ratio = Z_ratio
 
 df
 
-CSV.write("./out/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", df)
+if script_location == "HPC"
+    pathwd = string("../../../../mnt/parscratch/users/bi1tma")
+elseif script_location == "local"
+    pathwd = string("./out")
+end
+
+CSV.write("$(pathwd)/network_properties/hill_$(hill_exponent)_network_property_dataframe_$(first_sim)_$(last_sim).csv", df)

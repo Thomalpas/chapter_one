@@ -341,11 +341,17 @@ for win_size in [100, 200, 400]
 
         all_foodwebs
 
-        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
-        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", species_index_conversion)
+        if script_location == "HPC"
+            pathwd = string("../../../../mnt/parscratch/users/bi1tma")
+        elseif script_location == "local"
+            pathwd = string("./out")
+        end
+
+        CSV.write("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_timeseries_properties_$(first_sim)_$(last_sim).csv", overall_df)
+        CSV.write("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_index_conversion_$(first_sim)_$(last_sim).csv", species_index_conversion)
         
         failed_simulations = DataFrame(foodweb_id = no_extinctions, final_extinction = final_extinction)
-        CSV.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_failed_simulations_$(first_sim)_$(last_sim).csv", failed_simulations)
+        CSV.write("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_failed_simulations_$(first_sim)_$(last_sim).csv", failed_simulations)
 
         # Can't save food webs like FoodWeb anymore...
 
@@ -359,7 +365,7 @@ for win_size in [100, 200, 400]
 
         df = DataFrame(realised_foodweb_id = realised_foodweb_id, A = A, M = M)
 
-        Arrow.write("./out/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_foodwebs_$(first_sim)_$(last_sim).arrow", df)
+        Arrow.write("$(pathwd)/timeseries_properties/hill_$(hill_exponent)_winsize_$(win_size)_resolution_$(sample_resolution)_foodwebs_$(first_sim)_$(last_sim).arrow", df)
     end
 
 end
