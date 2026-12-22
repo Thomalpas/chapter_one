@@ -2,7 +2,7 @@
 #
 #SBATCH --job-name=full_properties
 # Amount of RAM requested per job
-#SBATCH --mem=128G
+#SBATCH --mem=196G
 
 # Replace by the path to the folder where your script lives if necessary
 DIR_ENV=/users/${USER}/julia_coding/chapter_one
